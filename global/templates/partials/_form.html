@@ -1,0 +1,23 @@
+<form action="{{ action|default:'' }}" method="{{ method }}">
+    {% csrf_token %}
+
+    <div id="form-errors">
+        {% for error in form.non_field_errors %}
+            <p class="error">{{ error }}</p>
+        {% endfor %}
+    </div>
+
+    {% for field in form %}
+        <div class="field">
+            {{ field.label_tag }}
+            {{ field }}
+            <div class="field-errors">
+                {% for error in field.errors %}
+                    <p class="error">{{ error }}</p>
+                {% endfor %}
+            </div>
+        </div>
+    {% endfor %}
+
+    <button type="submit">Enviar</button>
+</form>
